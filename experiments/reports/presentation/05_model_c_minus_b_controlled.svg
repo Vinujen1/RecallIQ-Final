@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Controlled experiment: Model C minus Model B (only hard negatives differ)">
+<title>Controlled experiment: Model C minus Model B (only hard negatives differ)</title><desc>Source: experiments/runs/proxy_validation.json; experiments/runs/human-eval-2026-11-29/eval_validation_vd_merged_2026-11-29.json (sha256 7401f521da78); experiments/runs/human-eval-2026-11-29/eval_test_vd_merged_2026-11-29.json (sha256 8193f24645f7); ml/artifacts/models/model-*-v2-s*</desc>
+<rect width="720" height="360" fill="#ffffff"/>
+<text x="16" y="24" font-size="16" font-weight="600" fill="#1f1f1e">Controlled experiment: Model C minus Model B (only hard negatives differ)</text>
+<text x="16" y="44" font-size="12" fill="#5f5e58">MRR@10 difference; seed rows are single points (no interval); right of zero favours Model C</text>
+<line x1="250.0" x2="250.0" y1="60" y2="316" stroke="#e4e3de" stroke-dasharray="2 4"/>
+<text x="250.0" y="332" font-size="11" fill="#5f5e58" text-anchor="middle">-0.19</text>
+<line x1="355.5" x2="355.5" y1="60" y2="316" stroke="#e4e3de" stroke-dasharray="2 4"/>
+<text x="355.5" y="332" font-size="11" fill="#5f5e58" text-anchor="middle">-0.10</text>
+<line x1="461.0" x2="461.0" y1="60" y2="316" stroke="#e4e3de"/>
+<text x="461.0" y="332" font-size="11" fill="#5f5e58" text-anchor="middle">+0.00</text>
+<line x1="566.5" x2="566.5" y1="60" y2="316" stroke="#e4e3de" stroke-dasharray="2 4"/>
+<text x="566.5" y="332" font-size="11" fill="#5f5e58" text-anchor="middle">+0.10</text>
+<line x1="672.0" x2="672.0" y1="60" y2="316" stroke="#e4e3de" stroke-dasharray="2 4"/>
+<text x="672.0" y="332" font-size="11" fill="#5f5e58" text-anchor="middle">+0.19</text>
+<line x1="461.0" x2="461.0" y1="60" y2="316" stroke="#5f5e58" stroke-width="1.25"/>
+<text x="461.0" y="352" font-size="12" fill="#5f5e58" text-anchor="middle">Model C minus Model B, MRR@10</text>
+<g><title>Proxy, v2 seed 4110 (point): +0.0022</title>
+<text x="16" y="88.0" font-size="13" fill="#1f1f1e">Proxy, v2 seed 4110 (point)</text>
+<circle cx="463.5" cy="84.0" r="5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<text x="716" y="88.0" font-size="11" fill="#1f1f1e" text-anchor="end">+0.002</text></g>
+<g><title>Proxy, v2 seed 4111 (point): +0.0036</title>
+<text x="16" y="128.0" font-size="13" fill="#1f1f1e">Proxy, v2 seed 4111 (point)</text>
+<circle cx="465.0" cy="124.0" r="5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<text x="716" y="128.0" font-size="11" fill="#1f1f1e" text-anchor="end">+0.004</text></g>
+<g><title>Proxy, v2 seed 4112 (point): +0.0011</title>
+<text x="16" y="168.0" font-size="13" fill="#1f1f1e">Proxy, v2 seed 4112 (point)</text>
+<circle cx="462.2" cy="164.0" r="5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<text x="716" y="168.0" font-size="11" fill="#1f1f1e" text-anchor="end">+0.001</text></g>
+<g><title>Proxy, v1 (391 generated): +0.0026, 95% interval -0.0033 to +0.0090</title>
+<text x="16" y="208.0" font-size="13" fill="#1f1f1e">Proxy, v1 (391 generated)</text>
+<line x1="457.3" x2="471.0" y1="204.0" y2="204.0" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<line x1="457.3" x2="457.3" y1="198.0" y2="210.0" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<line x1="471.0" x2="471.0" y1="198.0" y2="210.0" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="463.9" cy="204.0" r="5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<text x="716" y="208.0" font-size="11" fill="#1f1f1e" text-anchor="end">+0.003</text></g>
+<g><title>Human validation (16): -0.0693, 95% interval -0.1615 to +0.0030</title>
+<text x="16" y="248.0" font-size="13" fill="#1f1f1e">Human validation (16)</text>
+<line x1="281.7" x2="464.3" y1="244.0" y2="244.0" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<line x1="281.7" x2="281.7" y1="238.0" y2="250.0" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<line x1="464.3" x2="464.3" y1="238.0" y2="250.0" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="384.0" cy="244.0" r="5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<text x="716" y="248.0" font-size="11" fill="#1f1f1e" text-anchor="end">-0.069</text></g>
+<g><title>Final test (6): +0.0000, 95% interval +0.0000 to +0.0000</title>
+<text x="16" y="288.0" font-size="13" fill="#1f1f1e">Final test (6)</text>
+<line x1="461.0" x2="461.0" y1="284.0" y2="284.0" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<line x1="461.0" x2="461.0" y1="278.0" y2="290.0" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<line x1="461.0" x2="461.0" y1="278.0" y2="290.0" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="461.0" cy="284.0" r="5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<text x="716" y="288.0" font-size="11" fill="#1f1f1e" text-anchor="end">+0.000</text></g>
+</svg>

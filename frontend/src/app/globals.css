@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* RecallIQ design tokens: see frontend/DESIGN.md §2-4. Raw palette -> semantic roles. */
+/* RecallIQ design tokens: raw palette -> semantic roles, dark (default) and light themes. */
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;

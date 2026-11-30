@@ -5,7 +5,7 @@ and labels written by real team members — never generated or copied text.
 
 | File | Purpose |
 | --- | --- |
-| `queries.jsonl` | Canonical annotation file (created by the tools; one query per line) |
+| `queries.jsonl` | Default file of the tools for independently reviewed queries (one query per line); not produced in this project, whose final evaluation used the private `vd_merged.jsonl` (below) |
 | `template.csv` | Empty spreadsheet template (one row per query × relevant recall) |
 | `templates/validation_queries.csv`, `templates/test_queries.csv` | Empty templates, one per evaluation split |
 
@@ -50,9 +50,12 @@ python -m evaluation.annotations validate
 ```
 
 ## Working alone (single-annotator)
-> **`vd.jsonl` is AI-assisted** (29 drafts; provenance in [`CONTRIBUTIONS.md`](../../CONTRIBUTIONS.md)).
-> It is gitignored for that reason. Do not finalize it as `single_annotator` — that status
-> means one *person's* judgments — unless the team decides to and reports it as AI-assisted.
+> **`vd_merged.jsonl`** is the evaluation file: 47 human-written queries by VD (25 train,
+> 16 validation, 6 test), all `single_annotator` (no second reviewer). It merges `vd.jsonl`
+> (29 drafts; one, whose query text was a pasted list of judgments, was excluded) and
+> `vd_additional.jsonl` (19 queries, renumbered VD-0030 to VD-0048). All these files are
+> private and git-ignored; provenance in [`CONTRIBUTIONS.md`](../../CONTRIBUTIONS.md), results
+> in [`docs/EVALUATION.md`](../../docs/EVALUATION.md) § 7.
 
 If no second person is available, re-check your own drafts and finalize them:
 

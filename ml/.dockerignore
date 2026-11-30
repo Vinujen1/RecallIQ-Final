@@ -1,0 +1,13 @@
+# Named build context "ml" for backend/Dockerfile (compose.yaml `additional_contexts`).
+# The image needs only pyproject.toml, requirements.txt and the package sources it copies
+# (recall_data, retrieval, evaluation, training, verification, reports, rag).
+# Model artifacts are mounted read-only at runtime, never baked into the image.
+artifacts/
+runs/
+*.egg-info/
+build/
+dist/
+**/__pycache__/
+**/*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/

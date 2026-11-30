@@ -1,32 +1,39 @@
-# RecallIQ — Splits and Evaluation (Phase 2B–3)
+# RecallIQ — Splits and Evaluation
 
-Code: `ml/evaluation/`. **No retrieval metrics on human queries exist yet**: there are no
-reviewed human relevance judgments so far, and `evaluation.evaluate` refuses to produce
-numbers without them. The only numbers so far are the clearly labelled **proxy** results on
-generated validation queries (§6), which are a pipeline/selection diagnostic, not results.
+Code: `ml/evaluation/`. Three evaluations exist, always reported separately:
+
+| Evaluation | Queries | Role |
+| --- | --- | --- |
+| **Proxy** (§6) | 391 generated validation queries | Checkpoint selection and pipeline check; not human judgments |
+| **Human validation** | 16 human-written queries, `single_annotator` (one person, no independent review) | Model selection: **Model B** (`model-b-v1`) selected on MRR@10 before the test |
+| **Final held-out test** | 6 human-written queries, `single_annotator` | Evaluated **once** (2026-11-30 UTC), after the selection was recorded; report only |
+
+No result is statistically significant on the human queries (§7). Numbers:
+[`experiments/reports/presentation/tables.md`](../experiments/reports/presentation/tables.md)
+(generated from the saved reports; see §7).
 
 ## 1. Two different things: the index vs. the splits
 
 | | What | Used for |
 | --- | --- | --- |
 | **Retrieval candidate index** | All 1,000 records, fixed | Every model always searches all 1,000 (fair comparison) |
-| **Document splits** | Partition of the same 1,000 ids into train / validation / test | Which documents may appear in *training pairs* (Model B, later) vs. in *validation/test judgments* |
+| **Document splits** | Partition of the same 1,000 ids into train / validation / test | Which documents may appear in *training pairs* (Models B and C) vs. in *validation/test judgments* |
 
-**Judgments cover the full index (Phase 2C decision).** Annotators mark every relevant
+**Judgments cover the full index.** Annotators mark every relevant
 recall among all 1,000, whatever its split. A query's split is the split of its **anchor**
 recall (explicit `anchor_recall_id`, else the highest-grade recall listed first), so
 validation/test queries still target documents held out from training. Evaluation reports
 metrics on all judgments **and** on in-split judgments only
 (`mean_in_split_judgments_only`), plus the number of judgments outside the query's split,
 because relevant recalls from train may be easier for a model fine-tuned on train
-documents. (Phase 2B required all relevant recalls in one split; that silently turned
-correct cross-split results into false negatives and was replaced.)
+documents. (An earlier rule required all relevant recalls to be in one split; it silently
+turned correct cross-split results into false negatives and was replaced.)
 
-Model B training data may only use train-split documents and train-split queries;
+Model B and C training data may only use train-split documents and train-split queries;
 validation is for model selection; **test is used once, for the final report**
 (`--confirm-final-test`, every run audit-logged).
 
-**Split review (Phase 2C).** Before any query is written, team members review the
+**Split review.** Before any query is written, team members review the
 potentially related cross-split pairs and the manual links, then apply and **freeze** the
 split — see [`data/reviews/README.md`](../data/reviews/README.md). **Applied and frozen on
 2026-11-16** (81/81 human decisions); the split below is the frozen one.
@@ -46,7 +53,7 @@ Jaccard thresholds were chosen by reading candidate pairs at each band (grouping
 model scores). Over-merging is the safe direction: it costs balance, not validity.
 
 **Stratification:** `domain::primary official category`. The heuristic `product_family`
-is **not used** (458 unverified; see RETRIEVAL.md). Category-level similarity across splits
+is **not used** (458 unverified; see [`RETRIEVAL.md`](RETRIEVAL.md)). Category-level similarity across splits
 (e.g. cheddar from two different brands) is intended — it is not leakage.
 
 **Assignment:** groups shuffled once with the seed, placed largest first. Multi-record
@@ -111,8 +118,9 @@ JSONL, one query per line (placeholders shown — no example queries are shipped
 1. **Write** — `python -m evaluation.annotate --annotator AB --out data/annotations/ab.jsonl`
    (one file per person avoids id clashes). Type the query first; the tool then shows
    BM25 + MiniLM candidates **without split labels**; `/find` searches further, `/show ID`
-   reads a record; enter `ID` or `ID:GRADE`. All relevant recalls must fall in one split;
-   the split and the manifest fingerprint are stamped on save. Status = `draft`.
+   reads a record; enter `ID` or `ID:GRADE`. Relevant recalls may come from any split; the
+   query takes its anchor recall's split, which is stamped on save with the manifest
+   fingerprint. Status = `draft`.
 2. **Review** — a different person exports to CSV, checks every judgment, sets
    `reviewer_status=reviewed` and `reviewer`, and re-imports:
    `python -m evaluation.annotations export data/annotations/ab.jsonl --out ab_review.csv`
@@ -134,9 +142,9 @@ relevant recall's title. Nothing is written when there are errors.
 
 Use this when only one team member is available to write and label queries. Nothing is
 presented as independently reviewed. The status asserts that the author's *own* judgments
-are recorded: queries or labels produced with AI assistance (such as the 29 current drafts in
-`vd.jsonl`, see `CONTRIBUTIONS.md`) must not be finalized as `single_annotator` without
-disclosing that in every reported result.
+are recorded: queries or labels produced with AI assistance must not be finalized as
+`single_annotator` without disclosing that in every reported result. (The 29 current drafts
+in `vd.jsonl` were written by VD and are still unreviewed; see `CONTRIBUTIONS.md`.)
 
 | Status | Who checked the labels | Evaluated |
 |---|---|---|
@@ -159,8 +167,9 @@ disclosing that in every reported result.
    `python -m evaluation.evaluate --split validation --include-single-annotator`
    Without the flag, behaviour is unchanged: only `reviewed` queries are used. The error
    message tells you when single-annotator queries were left out.
-4. **Final test** stays sealed: it still needs `--confirm-final-test`, and every run is
-   logged to `test_runs.jsonl` together with the annotation composition.
+4. **Final test** needs `--confirm-final-test`, and every run is logged to
+   `test_runs.jsonl` together with the annotation composition. **Done once** (see §7):
+   do not run it again.
 
 Validation rules: a `single_annotator` query needs `annotator` initials and an empty
 `reviewer`. A `reviewed` query whose reviewer is the annotator, however the initials are
@@ -193,8 +202,8 @@ becomes available, have them review a sample (`export` → set `reviewed` + thei
 `import`) and report both numbers.
 
 **Pooling bias:** candidates come from BM25 + MiniLM, so judgments favour documents those
-systems retrieve; unjudged documents count as non-relevant. Before the final Model B
-comparison, re-pool: have reviewers judge Model B's top 10 for every query as well.
+systems retrieve; unjudged documents count as non-relevant. Before the final comparison,
+re-pool: have reviewers judge the top 10 of Models B and C for every query as well.
 
 ## 4. Metrics — `evaluation/metrics.py`
 
@@ -223,7 +232,7 @@ python -m evaluation.annotations validate data/annotations/queries.jsonl
 python -m evaluation.annotations export data/annotations/ab.jsonl --out ab_review.csv
 python -m evaluation.annotations import ab_review.csv --out data/annotations/queries.jsonl --merge
 python -m evaluation.annotations finalize data/annotations/vd.jsonl --annotator VD   # working alone: draft -> single_annotator
-python -m evaluation.evaluate --split validation         # BM25 vs MiniLM, same queries + 1,000-doc index
+python -m evaluation.evaluate --split validation         # BM25 + Model A (add --checkpoint for B/C, §6), 1,000-doc index
 python -m evaluation.evaluate --split validation --include-single-annotator   # also single-annotator queries (reported separately)
 python -m evaluation.evaluate --split test --confirm-final-test   # final report only (audit-logged)
 ```
@@ -234,13 +243,13 @@ manifest) and 3 when a requested model is unavailable. Reports:
 hash, split-manifest hash + assignment fingerprint, seed, corpus fingerprint, MiniLM
 revision, git commit); final-test runs are appended to `data/processed/eval/test_runs.jsonl`.
 
-## 6. Phase 3 additions — four systems, proposal metrics, proxy diagnostic
+## 6. Four-system comparison, proposal metrics, proxy diagnostic
 
 ### Compared systems (all rank the same fixed 1,000-record index; `evaluation/rankers.py`)
 | Label | System |
 |---|---|
 | `bm25` | Baseline 0 — Okapi BM25 over `search_text` (no training) |
-| `minilm` | Model A — pretrained all-MiniLM-L6-v2, stored Phase 2A embeddings |
+| `minilm` | Model A — pretrained all-MiniLM-L6-v2, precomputed embeddings (`python -m retrieval.embed`) |
 | `model_b` | Model B — fine-tuned, in-batch negatives only (`--checkpoint model_b=<run>/checkpoints/best`) |
 | `model_c` | Model C — fine-tuned with hard negatives (`--checkpoint model_c=<run>/checkpoints/best`) |
 
@@ -284,5 +293,44 @@ It is the checkpoint-selection signal and a pipeline check. It is lexically bias
 presented as retrieval quality on consumer queries.
 
 ### Test split
-Untouched in Phase 3. `evaluate --split test` still requires `--confirm-final-test` and is
-audit-logged; `proxy_eval` refuses non-validation pairs; training never builds test pairs.
+Evaluated **once**, on 2026-11-30 UTC, after Model B had been selected on human validation
+(§7). `data/processed/eval/test_runs.jsonl` holds exactly one entry; do not run
+`evaluate --split test` again. The CLI still requires `--confirm-final-test` and audit-logs
+every run; `proxy_eval` refuses non-validation pairs; training never builds test pairs.
+
+## 7. Final evaluation record (human validation and held-out test)
+
+**Procedure.** Model selection used the human validation queries
+(`evaluate --split validation --include-single-annotator`), as set out in §3a before the
+evaluation. Model B had the highest validation MRR@10 (and Recall@5 and nDCG@10). The
+selection was written to `selection_record.json` **before** the single test run; test results
+were never used to change it. All four systems were evaluated on the same 1,000-record index
+with the same queries.
+
+**What the numbers can and cannot support.**
+- 16 validation and 6 test queries, all written and judged by one person (no independent
+  review). Some queries are close paraphrases, so there are fewer independent questions than
+  queries. Unjudged notices count as non-relevant.
+- On human validation no paired bootstrap interval excludes zero (Model C − Model B MRR@10:
+  −0.069, 95 % CI [−0.161, +0.003]). Model B is the **selected** model, not a model shown to
+  be better.
+- On the test, Models A, B and C all reach MRR@10 = 1.000; the test cannot rank them.
+- Judgments that point outside the query's split are reported both ways
+  (`mean_in_split_judgments_only`).
+
+**Evidence (local, not committed: contains query text).**
+
+| File | Content |
+| --- | --- |
+| `experiments/runs/human-eval-2026-11-29/selection_record.json` | Selected model, metric, checkpoint hashes, fingerprints; written before the test |
+| `experiments/runs/human-eval-2026-11-29/eval_validation_vd_merged_2026-11-29.json` | Validation report (per-query rankings) |
+| `experiments/runs/human-eval-2026-11-29/eval_test_vd_merged_2026-11-29.json` | Test report (per-query rankings) |
+| `experiments/runs/human-eval-2026-11-29/test_runs.jsonl` | Copy of the one-entry test audit log |
+| `experiments/runs/human-eval-2026-11-29/SHA256SUMS` | Checksums of the four files above |
+| `data/processed/eval/` | Original reports (+ `.sha256`) and `test_runs.jsonl` |
+
+**Derived, aggregate-only outputs (safe to share).** `python -m reports.evaluation_figures`
+(from `ml/`) verifies `SHA256SUMS`, then writes figures and `tables.md` to
+`experiments/reports/presentation/`. `node scripts/export-model-lab.mjs` (from `frontend/`)
+does the same check and exports aggregate metrics only (no query text or rankings) to
+`frontend/src/data/model-lab.json` for the Model Lab page.

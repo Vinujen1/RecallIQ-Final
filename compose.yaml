@@ -1,0 +1,61 @@
+# RecallIQ local stack: FastAPI backend + Next.js frontend.
+#   docker compose up -d --build     -> http://localhost:3000 (UI), http://localhost:8000 (API)
+#   docker compose down
+# The SQLite database and model artifacts are bind-mounted read-only from the host; build
+# them first with the ml/ pipeline. Missing neural artifacts only disable those models
+# (BM25 keeps working).
+
+name: recalliq
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      additional_contexts:
+        ml: ./ml
+    image: recalliq-backend:local
+    environment:
+      RECALLIQ_ENVIRONMENT: docker
+      # The browser calls the API from the frontend's origin.
+      RECALLIQ_CORS_ORIGINS: http://localhost:3000
+    # Optional OpenAI settings (RECALLIQ_LLM_PROVIDER, OPENAI_API_KEY, ...). Without this
+    # file the API uses the deterministic RAG template (provider "none").
+    env_file:
+      - path: ./.env.docker
+        required: false
+    volumes:
+      - ./data/processed:/app/data/processed:ro
+      - ./ml/artifacts:/app/ml/artifacts:ro
+      # Pretrained MiniLM (Model A) downloaded from Hugging Face on first use, then cached.
+      - hf-cache:/home/app/.cache/huggingface
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4).status == 200 else 1)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Embedded in the browser bundle: must be reachable from the host's browser.
+        NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+    image: recalliq-frontend:local
+    environment:
+      # Server-side requests (src/proxy.ts, server components) use the Docker network.
+      API_INTERNAL_BASE_URL: http://backend:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  hf-cache:

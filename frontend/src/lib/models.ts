@@ -41,7 +41,10 @@ export const MODELS: ModelInfo[] = [
   },
 ];
 
-/** BM25 is the public default while independent human-reviewed evaluation is pending. */
+/**
+ * BM25 stays the public default. Human evaluation selected Model B for the final test, but on a
+ * small single-annotator sample; changing the default is a separate product decision.
+ */
 export const DEFAULT_MODEL: SearchModel = "bm25";
 
 export const modelInfo = (key: SearchModel): ModelInfo => MODELS.find((m) => m.key === key) ?? MODELS[0];

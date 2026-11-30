@@ -8,8 +8,18 @@ import type {
   SearchResponse,
 } from "./types";
 
-/** Public API base URL (browser and server). A URL only: never put secrets in NEXT_PUBLIC_*. */
-export const API_BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000").replace(/\/$/, "");
+/** Public API base URL, embedded at build time. A URL only: never put secrets in NEXT_PUBLIC_*. */
+const PUBLIC_API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
+
+/**
+ * Base URL for API calls. Browsers always use the public URL. Server-side code (src/proxy.ts,
+ * server components) may override it at runtime with API_INTERNAL_BASE_URL, e.g. in Docker,
+ * where "localhost" is the frontend container and the API is reached as http://backend:8000.
+ */
+export const API_BASE_URL = (
+  (typeof window === "undefined" && process.env.API_INTERNAL_BASE_URL) ||
+  PUBLIC_API_BASE_URL
+).replace(/\/$/, "");
 
 export type ApiErrorKind = "network" | "timeout" | "not_found" | "invalid" | "unavailable" | "server";
 

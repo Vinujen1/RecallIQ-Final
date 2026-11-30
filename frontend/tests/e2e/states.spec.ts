@@ -74,6 +74,9 @@ test("an AI fallback says why the fixed template is shown", async ({ page }) => 
   await page.route("**/explain", async (route) => {
     const response = await route.fetch();
     const body = await response.json();
+    // A real fallback always pairs the reason with the template generator. Set both, so the
+    // test does not depend on whether the live LLM answer happened to pass the guards.
+    body.explanation.generator = "template";
     body.explanation.fallback_reason = "The AI service took too long to respond; the fixed template answer is shown instead.";
     await route.fulfill({ response, json: body });
   });

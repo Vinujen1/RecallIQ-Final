@@ -1,0 +1,11 @@
+# Build context is backend/: only requirements*.txt and app/ are needed.
+.env
+.env.*
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+.venv
+venv
+*.log
+Dockerfile
+.dockerignore

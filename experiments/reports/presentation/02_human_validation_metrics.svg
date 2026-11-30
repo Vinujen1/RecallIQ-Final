@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Human validation: 16 single-annotator queries">
+<title>Human validation: 16 single-annotator queries</title><desc>Source: experiments/runs/human-eval-2026-11-29/eval_validation_vd_merged_2026-11-29.json (sha256 7401f521da78)</desc>
+<rect width="720" height="400" fill="#ffffff"/>
+<text x="60" y="24" font-size="16" font-weight="600" fill="#1f1f1e">Human validation: 16 single-annotator queries</text>
+<text x="60" y="44" font-size="12" fill="#5f5e58">Model-selection set: Model B selected on MRR@10 before testing; no difference is statistically significant</text>
+<rect x="60" y="58" width="12" height="12" rx="2" fill="#2a78d6"/>
+<text x="78" y="68" font-size="12" fill="#1f1f1e">Recall@5</text>
+<rect x="168" y="58" width="12" height="12" rx="2" fill="#eb6834"/>
+<text x="186" y="68" font-size="12" fill="#1f1f1e">MRR@10</text>
+<rect x="260" y="58" width="12" height="12" rx="2" fill="#1baf7a"/>
+<text x="278" y="68" font-size="12" fill="#1f1f1e">nDCG@10</text>
+<line x1="60" x2="696" y1="344.0" y2="344.0" stroke="#e4e3de"/>
+<text x="52" y="348.0" font-size="11" fill="#5f5e58" text-anchor="end">0.00</text>
+<line x1="60" x2="696" y1="281.0" y2="281.0" stroke="#e4e3de"/>
+<text x="52" y="285.0" font-size="11" fill="#5f5e58" text-anchor="end">0.25</text>
+<line x1="60" x2="696" y1="218.0" y2="218.0" stroke="#e4e3de"/>
+<text x="52" y="222.0" font-size="11" fill="#5f5e58" text-anchor="end">0.50</text>
+<line x1="60" x2="696" y1="155.0" y2="155.0" stroke="#e4e3de"/>
+<text x="52" y="159.0" font-size="11" fill="#5f5e58" text-anchor="end">0.75</text>
+<line x1="60" x2="696" y1="92.0" y2="92.0" stroke="#e4e3de"/>
+<text x="52" y="96.0" font-size="11" fill="#5f5e58" text-anchor="end">1.00</text>
+<text x="14" y="218.0" font-size="12" fill="#5f5e58" text-anchor="middle" transform="rotate(-90 14 218.0)">score</text>
+<g><title>BM25, Recall@5: 0.419</title><path d="M92.5,344.0 V242.5 Q92.5,238.5 96.5,238.5 H118.5 Q122.5,238.5 122.5,242.5 V344.0 Z" fill="#2a78d6"/></g>
+<text x="107.5" y="233.5" font-size="10" fill="#1f1f1e" text-anchor="middle">0.419</text>
+<g><title>BM25, MRR@10: 0.544</title><path d="M124.5,344.0 V210.8 Q124.5,206.8 128.5,206.8 H150.5 Q154.5,206.8 154.5,210.8 V344.0 Z" fill="#eb6834"/></g>
+<text x="139.5" y="201.8" font-size="10" fill="#1f1f1e" text-anchor="middle">0.544</text>
+<g><title>BM25, nDCG@10: 0.502</title><path d="M156.5,344.0 V221.4 Q156.5,217.4 160.5,217.4 H182.5 Q186.5,217.4 186.5,221.4 V344.0 Z" fill="#1baf7a"/></g>
+<text x="171.5" y="212.4" font-size="10" fill="#1f1f1e" text-anchor="middle">0.502</text>
+<text x="139.5" y="366.0" font-size="13" fill="#1f1f1e" text-anchor="middle">BM25</text>
+<g><title>Model A, Recall@5: 0.609</title><path d="M251.5,344.0 V194.6 Q251.5,190.6 255.5,190.6 H277.5 Q281.5,190.6 281.5,194.6 V344.0 Z" fill="#2a78d6"/></g>
+<text x="266.5" y="185.6" font-size="10" fill="#1f1f1e" text-anchor="middle">0.609</text>
+<g><title>Model A, MRR@10: 0.609</title><path d="M283.5,344.0 V194.4 Q283.5,190.4 287.5,190.4 H309.5 Q313.5,190.4 313.5,194.4 V344.0 Z" fill="#eb6834"/></g>
+<text x="298.5" y="185.4" font-size="10" fill="#1f1f1e" text-anchor="middle">0.609</text>
+<g><title>Model A, nDCG@10: 0.600</title><path d="M315.5,344.0 V196.9 Q315.5,192.9 319.5,192.9 H341.5 Q345.5,192.9 345.5,196.9 V344.0 Z" fill="#1baf7a"/></g>
+<text x="330.5" y="187.9" font-size="10" fill="#1f1f1e" text-anchor="middle">0.600</text>
+<text x="298.5" y="366.0" font-size="13" fill="#1f1f1e" text-anchor="middle">Model A</text>
+<g><title>Model B (selected), Recall@5: 0.669</title><path d="M410.5,344.0 V179.5 Q410.5,175.5 414.5,175.5 H436.5 Q440.5,175.5 440.5,179.5 V344.0 Z" fill="#2a78d6"/></g>
+<text x="425.5" y="170.5" font-size="10" fill="#1f1f1e" text-anchor="middle">0.669</text>
+<g><title>Model B (selected), MRR@10: 0.759</title><path d="M442.5,344.0 V156.8 Q442.5,152.8 446.5,152.8 H468.5 Q472.5,152.8 472.5,156.8 V344.0 Z" fill="#eb6834"/></g>
+<text x="457.5" y="147.8" font-size="10" fill="#1f1f1e" text-anchor="middle">0.759</text>
+<g><title>Model B (selected), nDCG@10: 0.738</title><path d="M474.5,344.0 V162.1 Q474.5,158.1 478.5,158.1 H500.5 Q504.5,158.1 504.5,162.1 V344.0 Z" fill="#1baf7a"/></g>
+<text x="489.5" y="153.1" font-size="10" fill="#1f1f1e" text-anchor="middle">0.738</text>
+<text x="457.5" y="366.0" font-size="13" fill="#1f1f1e" text-anchor="middle">Model B (selected)</text>
+<g><title>Model C, Recall@5: 0.649</title><path d="M569.5,344.0 V184.4 Q569.5,180.4 573.5,180.4 H595.5 Q599.5,180.4 599.5,184.4 V344.0 Z" fill="#2a78d6"/></g>
+<text x="584.5" y="175.4" font-size="10" fill="#1f1f1e" text-anchor="middle">0.649</text>
+<g><title>Model C, MRR@10: 0.690</title><path d="M601.5,344.0 V174.2 Q601.5,170.2 605.5,170.2 H627.5 Q631.5,170.2 631.5,174.2 V344.0 Z" fill="#eb6834"/></g>
+<text x="616.5" y="165.2" font-size="10" fill="#1f1f1e" text-anchor="middle">0.690</text>
+<g><title>Model C, nDCG@10: 0.696</title><path d="M633.5,344.0 V172.6 Q633.5,168.6 637.5,168.6 H659.5 Q663.5,168.6 663.5,172.6 V344.0 Z" fill="#1baf7a"/></g>
+<text x="648.5" y="163.6" font-size="10" fill="#1f1f1e" text-anchor="middle">0.696</text>
+<text x="616.5" y="366.0" font-size="13" fill="#1f1f1e" text-anchor="middle">Model C</text>
+<line x1="60" x2="696" y1="344" y2="344" stroke="#5f5e58"/>
+</svg>

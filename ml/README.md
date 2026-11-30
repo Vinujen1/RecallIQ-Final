@@ -74,7 +74,8 @@ python -m evaluation.evaluate --split validation  # human queries (add --include
 python -m reports.figures --help                  # regenerate experiment tables/figures
 ```
 
-The complete, ordered reproduction sequence is in [`../docs/CHECKPOINT.md`](../docs/CHECKPOINT.md).
+The ordered sequence for producing the dataset and model artifacts is in the root README:
+[Required dataset and model artifacts](../README.md#required-dataset-and-model-artifacts).
 Method documentation: [`DATA_PIPELINE`](../docs/DATA_PIPELINE.md) ·
 [`RETRIEVAL`](../docs/RETRIEVAL.md) · [`TRAINING`](../docs/TRAINING.md) ·
 [`EVALUATION`](../docs/EVALUATION.md) · [`RAG`](../docs/RAG.md).

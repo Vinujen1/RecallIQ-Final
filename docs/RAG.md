@@ -61,8 +61,8 @@ With `rag-v2`: 2 of 6 answers accepted; the 4 rejections were all harmless wordi
 With `rag-v3` the two previously rejected queries were both accepted (2 calls). No live
 answer wrote a date in words (the dates seen were ISO); that path is covered by unit tests.
 These numbers are anecdotal. One accepted answer added outside knowledge ("a serious
-foodborne pathogen") that a lexical guard cannot detect — rating summaries by hand on
-validation queries is still open (`CHECKPOINT.md` item 6).
+foodborne pathogen") that a lexical guard cannot detect. Generated summaries were not rated
+by hand on the validation queries; their quality is not measured.
 
 ## Configuration (`backend/.env`, see `backend/.env.example`)
 
@@ -122,5 +122,5 @@ client fail, so the test suite can never call the paid API.
   a 1,000-notice sample. Some stored `what_you_should_do` texts have list items joined
   without spaces (an artifact of the source data, left unmodified).
 - The consumer query and evidence fields are sent to OpenAI when AI answers are enabled.
-- The answer is English-only. Generation has not yet been evaluated on the annotated query
-  sets (the held-out test evaluation has not been run).
+- The answer is English-only. Generated answers have not been scored on the annotated query
+  sets: the human evaluation ([`EVALUATION.md`](EVALUATION.md) §7) measures retrieval only.

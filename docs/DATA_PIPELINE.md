@@ -1,4 +1,4 @@
-# RecallIQ — Data Pipeline (Phase 1B)
+# RecallIQ — Data Pipeline
 
 Code: `ml/recall_data/`. Entry point: `python -m recall_data.build` (run from `ml/`).
 
@@ -99,7 +99,8 @@ Keyword families reuse the dataset's own category names. Keywords are matched on
 decides the family. Every non-high record carries a `review_reason`.
 
 Known weakness (by design flagged): e.g. "Strawberry Sundae Cup" → *Fruits and
-vegetables* (medium). These flags are the input for manual review in a later phase.
+vegetables* (medium). These flags mark records for manual review. Product families are not
+used for retrieval, training or evaluation (see [`RETRIEVAL.md`](RETRIEVAL.md)).
 
 ## Outputs (`data/processed/`, git-ignored)
 | File | Content |

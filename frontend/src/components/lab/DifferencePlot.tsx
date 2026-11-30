@@ -14,7 +14,16 @@ export interface Difference {
  * Single series, so no legend; each row is direct-labelled. Native <title> gives hover text,
  * and the caller renders the same numbers as a table.
  */
-export function DifferencePlot({ rows }: { rows: Difference[] }) {
+export function DifferencePlot({
+  rows,
+  id = "diff",
+  title = "Differences in proxy MRR@10 with 95% bootstrap intervals",
+}: {
+  rows: Difference[];
+  /** Prefix for the SVG title/desc ids; must be unique when several plots share a page. */
+  id?: string;
+  title?: string;
+}) {
   const W = 640;
   const left = 150;
   const right = 24;
@@ -27,9 +36,9 @@ export function DifferencePlot({ rows }: { rows: Difference[] }) {
   const ticks = [-max, -max / 2, 0, max / 2, max];
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-labelledby="diff-title diff-desc">
-      <title id="diff-title">Differences in proxy MRR@10 with 95% bootstrap intervals</title>
-      <desc id="diff-desc">
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-labelledby={`${id}-title ${id}-desc`}>
+      <title id={`${id}-title`}>{title}</title>
+      <desc id={`${id}-desc`}>
         {rows.map((r) => `${r.label}: ${signed(r.mean, 4)} (interval ${signed(r.low, 4)} to ${signed(r.high, 4)})`).join("; ")}
       </desc>
       {ticks.map((t) => (

@@ -140,11 +140,37 @@ test.describe("model lab, method page and theme", () => {
     await page.goto("/model-lab");
     await expect(page.getByText("These are proxy results, not human judgments")).toBeVisible();
     const bm25 = lab.systems.find((s) => s.key === "bm25")!;
-    await expect(page.getByRole("row", { name: /^BM25/ })).toContainText(bm25.mrr10.toFixed(3));
+    const proxyTable = page.getByRole("table", { name: "Proxy retrieval metrics for the four approaches" });
+    await expect(proxyTable.getByRole("row", { name: /^BM25/ })).toContainText(bm25.mrr10.toFixed(3));
     await expect(page.getByText("Available on this server").first()).toBeVisible();
 
     await page.getByRole("button", { name: "Compare the four models" }).click();
     await expect(page.locator("section[aria-labelledby^='cmp-'] ol")).toHaveCount(4);
+  });
+
+  test("model lab shows labelled human validation and final test results from the export", async ({ page }) => {
+    const human = lab.human!;
+    await page.goto("/model-lab");
+    await expect(page.getByText("still being written and cross-reviewed")).toHaveCount(0);
+    for (const [stage, name] of [
+      [human.validation, "Human validation retrieval metrics for the four approaches"],
+      [human.test, "Final held-out test retrieval metrics for the four approaches"],
+    ] as const) {
+      const table = page.getByRole("table", { name });
+      for (const [key, label] of [["bm25", "BM25"], ["minilm", "Model A"], ["model_b", "Model B"], ["model_c", "Model C"]]) {
+        const s = stage.systems.find((x) => x.key === key)!;
+        const row = table.getByRole("row", { name: new RegExp(`^${label}`) });
+        await expect(row).toContainText(s.recall5.toFixed(3));
+        await expect(row).toContainText(s.mrr10.toFixed(3));
+        await expect(row).toContainText(s.ndcg10.toFixed(3));
+      }
+      // The selected model is tagged in both tables, and only that model.
+      await expect(table.getByText("Selected before test")).toHaveCount(1);
+      await expect(table.getByRole("row", { name: /^Model B/ })).toContainText("Selected before test");
+    }
+    await expect(page.getByRole("heading", { name: new RegExp(`Human validation on ${human.validation.queries} written queries$`) })).toBeVisible();
+    await expect(page.getByRole("heading", { name: new RegExp(`Final held-out test on ${human.test.queries} written queries$`) })).toBeVisible();
+    await expect(page.getByText("not a model proven to be better")).toBeVisible();
   });
 
   test("the FAQ answers the safety question plainly", async ({ page }) => {

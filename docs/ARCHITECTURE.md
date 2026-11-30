@@ -2,9 +2,9 @@
 
 ## Style: modular monorepo, two runtime services
 
-RecallIQ is a small academic project built by one developer. The simplest defensible
-architecture is one repository holding two independently runnable services plus offline
-ML code:
+RecallIQ is a small academic project built by a student team (see
+[`CONTRIBUTIONS.md`](../CONTRIBUTIONS.md)). It uses the simplest defensible architecture:
+one repository holding two independently runnable services plus offline ML code:
 
 ```mermaid
 flowchart LR
@@ -30,11 +30,11 @@ The deep-learning stack (PyTorch etc.) is Python. Serving models from a Python s
 avoids a cross-language bridge. Cost: two dev servers and a CORS boundary.
 
 **Why `ml/` separate from `backend/`?**
-Training is offline and heavy; serving is online and should stay lean. The backend will
-only *load* trained artifacts, which keeps train/test code out of the request path and
-makes evaluation reproducible on its own.
+Training is offline and heavy; serving is online and should stay lean. The backend only
+*loads* trained artifacts, which keeps train/test code out of the request path and makes
+evaluation reproducible on its own.
 
-**Why SQLite (Phase 1B)?**
+**Why SQLite?**
 The dataset is ~1,000 read-only records rebuilt from a CSV. SQLite is a single file,
 needs no server, and the API opens it read-only (`mode=ro`). The pipeline rebuilds it
 atomically (temp file + replace). Revisit if the app needs concurrent writes or
@@ -46,10 +46,23 @@ with the same pipeline code, so the API is always tested against the real schema
 
 **Configuration**
 All runtime config comes from environment variables (`RECALLIQ_*` for the backend,
-`NEXT_PUBLIC_*` for the browser). `.env.example` files document them; real `.env`
+`NEXT_PUBLIC_*` for the browser, plus the server-only `API_INTERNAL_BASE_URL` for the
+frontend's server-side requests). `.env.example` files document them; real `.env`
 files are git-ignored.
 
-## API surface (current)
+## Deployment with Docker Compose
+
+`compose.yaml` runs the same two services as containers on one machine:
+
+| Service | Image | Notes |
+| --- | --- | --- |
+| `backend` | `backend/Dockerfile`: Python 3.12 slim, CPU-only PyTorch, `ml/` package installed from the `ml` build context | Port `127.0.0.1:8000`. `data/processed/` and `ml/artifacts/` are bind-mounted **read-only**; nothing from them is baked into the image. A named volume caches the pretrained MiniLM download. Optional OpenAI settings come from `.env.docker` (template: `.env.docker.example`); without it, `/explain` uses the deterministic template. |
+| `frontend` | `frontend/Dockerfile`: multi-stage Next.js production build | Port `127.0.0.1:3000`; starts after the backend health check passes. `NEXT_PUBLIC_API_BASE_URL` is a build argument (`http://localhost:8000`, reachable from the host's browser); server-side requests use `API_INTERNAL_BASE_URL=http://backend:8000` on the Compose network. |
+
+Both ports are bound to localhost only. Missing model artifacts disable only the affected
+models, as in a local run.
+
+## API surface
 
 | Method | Path | Response | Errors |
 | --- | --- | --- | --- |
@@ -61,8 +74,8 @@ files are git-ignored.
 | GET | `/search/models` | `{"models":[{"model","available","score_type","description","reason"}]}` | 503 no DB |
 | POST | `/explain` | `{"query","model","evidence_status","retrieved_facts":[…stored fields incl. "what_you_should_do", "identifier_verdict"…],"skipped_identifier_mismatches","explanation":{"generator","text","cited_recall_ids","fallback_reason","evidence_sufficient","generation":{"provider","model","outcome","prompt_version","latency_ms","prompt_tokens","completion_tokens","total_tokens"}},"sources":[official URLs],"disclaimer"}` (`top_k` ≤ 5, default `RECALLIQ_RAG_TOP_K`). OpenAI failures never change the status code: the template is returned with `fallback_reason` | as `/search` |
 
-Phase 4 additions are **additive**: the original `/search` request and every original
-response field are unchanged (existing tests pass unmodified).
+The fine-tuned models, identifier checks and `/explain` extend the API without changing the
+original `/search` request or any original response field.
 
 **Fine-tuned models in the API.** Each of B and C = a checkpoint directory + an embedding
 index built by that checkpoint (`python -m retrieval.finetuned`). The index's metadata

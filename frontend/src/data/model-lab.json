@@ -353,5 +353,272 @@
         "ndcg10": 0.9666913434874036
       }
     ]
+  },
+  "human": {
+    "generatedFrom": "experiments/runs/human-eval-2026-11-29 (SHA256SUMS verified; aggregates only)",
+    "selection": {
+      "model": "model_b",
+      "run": "model-b-v1",
+      "metric": "mrr@10",
+      "selectedAt": "2026-11-30T00:44:19+00:00",
+      "recordSha256": "5561f3e08df8"
+    },
+    "splitFingerprint": "5612e28dc9e2",
+    "validation": {
+      "split": "validation",
+      "finalTest": false,
+      "queries": 16,
+      "judgments": 50,
+      "judgmentsOutsideSplit": 29,
+      "reviewMode": "single_annotator",
+      "independentlyReviewed": 0,
+      "singleAnnotator": 16,
+      "evaluatedAt": "2026-11-30T00:28:59+00:00",
+      "reportSha256": "7401f521da78",
+      "systems": [
+        {
+          "key": "bm25",
+          "recall5": 0.4185267857142857,
+          "mrr10": 0.5442708333333334,
+          "ndcg10": 0.5023124882841418,
+          "fmr1": {
+            "value": 0.5,
+            "failures": 8,
+            "queries": 16
+          },
+          "inSplit": {
+            "recall5": 0.5416666666666666,
+            "mrr10": 0.4765625,
+            "ndcg10": 0.4786772202222226
+          }
+        },
+        {
+          "key": "minilm",
+          "recall5": 0.6086309523809523,
+          "mrr10": 0.609375,
+          "ndcg10": 0.5996342683135014,
+          "fmr1": {
+            "value": 0.5625,
+            "failures": 9,
+            "queries": 16
+          },
+          "inSplit": {
+            "recall5": 0.6770833333333334,
+            "mrr10": 0.4465277777777778,
+            "ndcg10": 0.5158392444568756
+          }
+        },
+        {
+          "key": "model_b",
+          "recall5": 0.6685267857142857,
+          "mrr10": 0.7589285714285714,
+          "ndcg10": 0.7378440003014577,
+          "fmr1": {
+            "value": 0.375,
+            "failures": 6,
+            "queries": 16
+          },
+          "inSplit": {
+            "recall5": 0.71875,
+            "mrr10": 0.5662202380952381,
+            "ndcg10": 0.667157637974346
+          }
+        },
+        {
+          "key": "model_c",
+          "recall5": 0.6491815476190476,
+          "mrr10": 0.6895833333333333,
+          "ndcg10": 0.6961370054384044,
+          "fmr1": {
+            "value": 0.5,
+            "failures": 8,
+            "queries": 16
+          },
+          "inSplit": {
+            "recall5": 0.75,
+            "mrr10": 0.5204861111111111,
+            "ndcg10": 0.6272839293246882
+          }
+        }
+      ],
+      "comparisons": [
+        {
+          "name": "model_b_vs_minilm",
+          "treatment": "model_b",
+          "control": "minilm",
+          "meanDifference": 0.14955357142857142,
+          "ci95": [
+            -0.044642857142857144,
+            0.359375
+          ],
+          "excludesZero": false,
+          "better": 6,
+          "worse": 3,
+          "ties": 7,
+          "resamples": 10000,
+          "seed": 4110
+        },
+        {
+          "name": "model_c_vs_model_b",
+          "treatment": "model_c",
+          "control": "model_b",
+          "meanDifference": -0.0693452380952381,
+          "ci95": [
+            -0.16145833333333334,
+            0.002976190476190476
+          ],
+          "excludesZero": false,
+          "better": 2,
+          "worse": 4,
+          "ties": 10,
+          "resamples": 10000,
+          "seed": 4110
+        },
+        {
+          "name": "model_c_vs_bm25",
+          "treatment": "model_c",
+          "control": "bm25",
+          "meanDifference": 0.14531249999999998,
+          "ci95": [
+            -0.13541666666666669,
+            0.4213541666666667
+          ],
+          "excludesZero": false,
+          "better": 7,
+          "worse": 5,
+          "ties": 4,
+          "resamples": 10000,
+          "seed": 4110
+        }
+      ]
+    },
+    "test": {
+      "split": "test",
+      "finalTest": true,
+      "queries": 6,
+      "judgments": 11,
+      "judgmentsOutsideSplit": 4,
+      "reviewMode": "single_annotator",
+      "independentlyReviewed": 0,
+      "singleAnnotator": 6,
+      "evaluatedAt": "2026-11-30T00:45:09+00:00",
+      "reportSha256": "8193f24645f7",
+      "systems": [
+        {
+          "key": "bm25",
+          "recall5": 0.7083333333333334,
+          "mrr10": 0.8333333333333334,
+          "ndcg10": 0.7861433326934819,
+          "fmr1": {
+            "value": 0.16666666666666666,
+            "failures": 1,
+            "queries": 6
+          },
+          "inSplit": {
+            "recall5": 0.8333333333333334,
+            "mrr10": 0.8333333333333334,
+            "ndcg10": 0.8199534648580312
+          }
+        },
+        {
+          "key": "minilm",
+          "recall5": 1,
+          "mrr10": 1,
+          "ndcg10": 0.99714037131779,
+          "fmr1": {
+            "value": 0,
+            "failures": 0,
+            "queries": 6
+          },
+          "inSplit": {
+            "recall5": 1,
+            "mrr10": 0.9166666666666666,
+            "ndcg10": 0.9180241781515844
+          }
+        },
+        {
+          "key": "model_b",
+          "recall5": 0.9583333333333334,
+          "mrr10": 1,
+          "ndcg10": 0.9891561097224416,
+          "fmr1": {
+            "value": 0,
+            "failures": 0,
+            "queries": 6
+          },
+          "inSplit": {
+            "recall5": 0.9166666666666666,
+            "mrr10": 1,
+            "ndcg10": 0.9695882650589908
+          }
+        },
+        {
+          "key": "model_c",
+          "recall5": 0.9583333333333334,
+          "mrr10": 1,
+          "ndcg10": 0.9862964810402316,
+          "fmr1": {
+            "value": 0,
+            "failures": 0,
+            "queries": 6
+          },
+          "inSplit": {
+            "recall5": 0.9166666666666666,
+            "mrr10": 0.9166666666666666,
+            "ndcg10": 0.9080765573209003
+          }
+        }
+      ],
+      "comparisons": [
+        {
+          "name": "model_b_vs_minilm",
+          "treatment": "model_b",
+          "control": "minilm",
+          "meanDifference": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "excludesZero": false,
+          "better": 0,
+          "worse": 0,
+          "ties": 6,
+          "resamples": 10000,
+          "seed": 4110
+        },
+        {
+          "name": "model_c_vs_model_b",
+          "treatment": "model_c",
+          "control": "model_b",
+          "meanDifference": 0,
+          "ci95": [
+            0,
+            0
+          ],
+          "excludesZero": false,
+          "better": 0,
+          "worse": 0,
+          "ties": 6,
+          "resamples": 10000,
+          "seed": 4110
+        },
+        {
+          "name": "model_c_vs_bm25",
+          "treatment": "model_c",
+          "control": "bm25",
+          "meanDifference": 0.16666666666666666,
+          "ci95": [
+            0,
+            0.5
+          ],
+          "excludesZero": false,
+          "better": 1,
+          "worse": 0,
+          "ties": 5,
+          "resamples": 10000,
+          "seed": 4110
+        }
+      ]
+    }
   }
 }

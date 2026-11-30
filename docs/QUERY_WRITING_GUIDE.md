@@ -76,8 +76,9 @@ python -m evaluation.annotations validate data/annotations/queries.jsonl
 **Working alone?** Instead of step 2, re-check your own drafts later (fresh eyes, ideally
 another day) and finalize them as single-annotator judgments. They are *not* reviewed and
 are evaluated only on request (`--include-single-annotator`); see `EVALUATION.md` § 3a.
-(The current 29 drafts in `vd.jsonl` are ChatGPT-assisted, see `CONTRIBUTIONS.md`: do not
-finalize them as `single_annotator` without reporting them as AI-assisted.)
+(The 47 queries in `vd_merged.jsonl` were written by VD and finalized as single-annotator;
+none has been reviewed by a teammate. See `EVALUATION.md` § 7 and `CONTRIBUTIONS.md`. A
+teammate's review, step 2, is preferred over finalizing alone.)
 ```bash
 python -m evaluation.annotations finalize data/annotations/vd.jsonl --annotator VD
 ```

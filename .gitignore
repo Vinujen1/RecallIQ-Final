@@ -5,12 +5,20 @@
 .env
 .env.*
 !.env.example
+!.env.docker.example
 .envrc
 
 # --- Private human annotations ---------------------------------------------------
 # Personal, in-progress annotation files stay local. Reviewed annotation files are added
 # deliberately (see data/annotations/README.md); templates and review evidence are tracked.
 data/annotations/vd.jsonl
+data/annotations/vd_additional.jsonl
+data/annotations/vd_merged.jsonl
+data/annotations/vd_merged.pre-finalize-2026-11-29.jsonl
+# Human-evaluation evidence (reports with query text and per-query rankings, selection
+# record, test audit log). Kept private; only aggregates in experiments/reports/presentation/
+# and frontend/src/data/model-lab.json are committed. See docs/EVALUATION.md section 7.
+experiments/runs/human-eval-*/
 
 # --- Datasets: official CSV + generated corpus (rebuild with ml/recall_data) ------
 data/raw/*

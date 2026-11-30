@@ -1,14 +1,15 @@
 # frontend/ — RecallIQ web app
 
-Next.js 16 (App Router, `cacheComponents`), React 19, TypeScript and Tailwind CSS 4. The UI
-holds no business logic and no secrets. Every result, identifier verdict and summary comes
-from the FastAPI backend. The visual system and trust rules are specified in
-[`DESIGN.md`](DESIGN.md).
+The frontend for RecallIQ, a Canadian product recall retrieval system developed for Ontario Tech University's ARTE4110U Deep Learning final project.
+
+Built with Next.js 16, React 19, TypeScript, and Tailwind CSS 4.
+
+The interface allows users to search Canadian government recall notices using four retrieval methods, compare their results, inspect product identifiers, and view evidence-grounded explanations.
 
 ## Run
 
 ```bash
-npm install
+npm ci                          # exact versions from package-lock.json
 cp .env.example .env.local      # NEXT_PUBLIC_API_BASE_URL, default http://localhost:8000
 npm run dev                     # http://localhost:3000 (backend must be running)
 ```
@@ -49,6 +50,3 @@ npm run build
 npm run test:unit
 npm run test:e2e        # desktop + mobile; needs the backend on :8000 (or set E2E_BASE_URL)
 ```
-
-`AGENTS.md` is written by `next dev` itself (agent notes about this Next.js version) and is
-kept as generated.

@@ -1,13 +1,10 @@
-# RecallIQ — Models B and C: contrastive fine-tuning of MiniLM (Phase 3)
+# RecallIQ — Models B and C: contrastive fine-tuning of MiniLM
 
 Code: `ml/training/`. Configs: `ml/configs/model_b.json`, `ml/configs/model_c.json`.
 Tests: `tests/training/` (synthetic data and a tiny random BERT only).
 Real training requires a **frozen** split manifest (frozen 2026-11-16, assignment `5612e28d…`).
 Results live in run folders; tables/figures are generated from them (`python -m reports.figures`)
 — numbers are not typed into docs without a source file.
-
-> Earlier draft (2026-11-15) had ONE trainer that always used hard negatives and called it
-> "Model B". That was actually the proposal's Model C. Both variants are now explicit.
 
 ## The controlled experiment (proposal: Model B vs Model C)
 
@@ -139,5 +136,9 @@ to claim a B-vs-C difference.
   gap is small (~1.8 sd of the paired difference with n = 3) on a proxy near its ceiling:
   a consistent direction, not evidence of a meaningful improvement. Recall@5 per-seed
   differences change sign (−0.0026, +0.0064, +0.0026).
-- Runs were made from an uncommitted working tree (`git_dirty: true` in run_info.json);
-  re-run from the tagged commit for the final submission.
+- Code provenance (`git_commit` / `git_dirty` in each `run_info.json`): the served v1
+  checkpoints (`model-b-v1`, `model-c-v1`) were trained at commit `76e3870` with
+  uncommitted changes; of the six v2 seed runs, only `model-b-v2-s4112` and
+  `model-c-v2-s4111` (commit `9268d15`) ran from a clean tree. For the other runs the
+  recorded commit alone does not fully identify the training code, and they have not been
+  repeated from a clean, tagged commit.
