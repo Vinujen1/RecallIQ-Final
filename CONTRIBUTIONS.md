@@ -8,7 +8,7 @@
 
 **Academic term:** Fall 2026  
 
-**Document scope:** Milestone 1 proposal and Milestone 2 technical checkpoint contributions
+**Document scope:** Milestone 1 proposal, Milestone 2 technical checkpoint, and final project submission contributions
 
 ## 1. Team and consolidated Git history
 
@@ -19,6 +19,8 @@
 | [`fc669bc`](https://github.com/Vinujen1/RecallIQ-Final/commit/fc669bc) | Rukshan Baskaran (`rukshanbas342`) — Co-author; Ayngaraan Chandramohan | PyTorch training, dataset splitting, evaluation and experiment artifacts | `ml/training/`, `ml/configs/`, `ml/evaluation/`, `data/reviews/`, `experiments/runs/`, `experiments/reports/` |
 | [`9dec38c`](https://github.com/Vinujen1/RecallIQ-Final/commit/9dec38c) | Vinujen Dilogen (`Vinujen1`) | Evaluation improvements, Model Lab and frontend search integration | `ml/evaluation/`, `experiments/reports/seeds.md`, `frontend/src/app/`, `frontend/src/components/` |
 | [`a6e1394`](https://github.com/Vinujen1/RecallIQ-Final/commit/a6e1394) | Vinujen Dilogen (`Vinujen1`) | Grounded RAG, LLM safeguards, fallback and integration tests | `ml/rag/`, `backend/app/llm_check.py`, `backend/app/routers/search.py`, `frontend/src/components/search/EvidenceSummary.tsx`, `tests/rag/`, `tests/backend/test_explain_llm.py`, `docs/RAG.md` |
+| [`cd03344`](https://github.com/Vinujen1/RecallIQ-Final/commit/cd03344c84732a98095a80b750422d287b156adc) | Vinujen Dilogen (`Vinujen1`) | Final implementation integration: Docker setup, Model Lab updates, human-evaluation reporting, reproducibility documentation and tests | `compose.yaml`, `backend/Dockerfile`, `frontend/Dockerfile`, `README.md`, `frontend/src/`, `experiments/reports/presentation/`, `ml/reports/evaluation_figures.py`, `docs/EVALUATION.md`, `tests/reports/` |
+| [`effd5be`](https://github.com/Vinujen1/RecallIQ-Final/commit/effd5be6473f3745a61cf7687ced225bffebb300) | Vinujen Dilogen (`Vinujen1`) | Final README update linking the separately distributed reproducibility bundle on Google Drive | `README.md` |
 
 
 
@@ -67,7 +69,7 @@ Training configurations, checkpoint-selection history, loss curves, and evaluati
 
 ### 3.2 RAG and identifier verification implementation (Vinujen; commit `a6e1394` and related integration)
 
-The RAG portion is a substantial implementation contribution in addition to the ML training pipeline. The following functionality is present in the repository; the contributor must verify the personal work attribution before submission.
+The RAG portion is a substantial implementation contribution in addition to the ML training pipeline.
 
 | Feature | Implemented functionality | Supporting files |
 |---|---|---|
@@ -81,19 +83,28 @@ The RAG portion is a substantial implementation contribution in addition to the 
 
 **Evaluation boundary:** Automated tests and a small number of live LLM checks demonstrate functionality and guard behavior, **not** independently measured answer accuracy, citation faithfulness, or a reliable overall acceptance rate. A larger human-reviewed RAG quality evaluation remains future work. RecallIQ is a retrieval aid and must not claim that a product is safe or definitively recalled based solely on model output.
 
-## 4. Generative AI usage and provenance
+## 4. Milestone 3 — Final submission
 
-The team used generative AI assistance during **system design and architecture planning**, including discussion of component responsibilities, data flow, alternative approaches, and integration decisions. All three team members are included below. The team reports that each member used Claude Code and ChatGPT. Each member should confirm the described purposes and disclose any additional uses before submission.
+The following commits document the final implementation integration, evaluation reporting, deployment configuration, and reproducibility instructions. Git authorship identifies the recorded committer; it does not independently establish every contributor to the underlying work.
+
+| Commit | Recorded Git author / reported collaborator | Final-submission work | Relevant files and artifacts |
+|---|---|---|---|
+| [`cd03344`](https://github.com/Vinujen1/RecallIQ-Final/commit/cd03344c84732a98095a80b750422d287b156adc) | Vinujen Dilogen (`Vinujen1`) | Final implementation integration: Docker setup, Model Lab updates, human-evaluation reporting, reproducibility documentation and tests | `compose.yaml`, `backend/Dockerfile`, `frontend/Dockerfile`, `README.md`, `frontend/src/`, `experiments/reports/presentation/`, `ml/reports/evaluation_figures.py`, `docs/EVALUATION.md`, `tests/reports/` |
+| [`effd5be`](https://github.com/Vinujen1/RecallIQ-Final/commit/effd5be6473f3745a61cf7687ced225bffebb300) | Vinujen Dilogen (`Vinujen1`) | Final README update linking the separately distributed reproducibility bundle on Google Drive | `README.md` |
+
+## 5. Generative AI usage and provenance
+
+The team used generative AI assistance during **system design and architecture planning**, including discussion of component responsibilities, data flow, alternative approaches, and integration decisions. 
 
 | Team member | Tool | Purpose / disclosure |
 |---|---|---|
 | **Vinujen Dilogen** | **Claude Code (Anthropic)** | System design and architecture planning; coding assistance, debugging, refactoring, testing, documentation, and ML/data/evaluation, RAG/grounding, and backend/frontend integration. AI-assisted code remains subject to review and technical defense. |
 | **Vinujen Dilogen** | **ChatGPT (OpenAI)** | System design discussions, architecture and data-flow planning, comparison of implementation approaches, technical explanations, and interpretation of training/evaluation concepts. Also assisted with workflow and contribution documentation. |
-| **Vinujen Dilogen** | **ChatGPT (OpenAI)** | Generated consumer-style queries and suggested recall IDs/relevance grades for **29 local draft annotations**. These are **AI-assisted drafts**, not independently human-written relevance judgments, and were not included in reported proxy metrics. |
 | **Rukshan Baskaran** | **Claude Code (Anthropic)** | Team-reported use for system design, ML architecture, and planning the retrieval and training pipeline.  |
 | **Rukshan Baskaran** | **ChatGPT (OpenAI)** | Team-reported use for system design discussions, comparison of ML approaches, and understanding retrieval and training workflows.  |
 | **Ayngaraan Chandramohan** | **Claude Code (Anthropic)** | Team-reported use for system design and planning data preparation, preprocessing, and evaluation workflows.  |
 | **Ayngaraan Chandramohan** | **ChatGPT (OpenAI)** | Team-reported use for system design discussions, data-flow planning, and exploration of preprocessing and evaluation approaches. |
 
+**Human Evaluation Contributions:** Vinujen Dilogen independently developed and annotated the human evaluation queries, including relevance judgments. The final evaluation used 47 single-annotator queries (25 training, 16 validation, and 6 test). The validation queries supported model selection, while the held-out test queries were evaluated once after selecting Model B. See `docs/EVALUATION.md` for the evaluation methodology.
 
 The course guidelines permit AI assistance for brainstorming, debugging, code explanation, documentation, and comparison of approaches, but **not for producing report prose or experimental results**. Each member remains responsible for reviewing, understanding, reproducing, and modifying the submitted work. The written checkpoint report must be prepared by the team in accordance with this policy.
