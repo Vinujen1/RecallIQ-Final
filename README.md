@@ -147,21 +147,35 @@ need `RECALLIQ_LLM_PROVIDER=openai` and `OPENAI_API_KEY` in `backend/.env`, neve
 frontend. Without them, `/explain` uses the deterministic template. The first MiniLM request
 loads the model (about 15–30 s on CPU). On Windows, prefer `127.0.0.1` in API clients.
 
+
+
 ### Run the evaluated models without retraining
 
-The exact evaluated artifacts are packaged in **`RecallIQ-Reproducibility-Bundle.zip`**
-(257 MB; shown as 245 MB by Windows). The ZIP is **not stored in git**: it is distributed separately with the final
-submission and is planned as an asset of this repository's final GitHub Release.
-**Artifact download link pending publication.** Before
-using a copy, check that its SHA-256 is
-`3dca171fdf66cd7051dc7427d4cf2fa575a20cf88b070428293d5370e7314122`
-(`Get-FileHash .\RecallIQ-Reproducibility-Bundle.zip`).
+The exact evaluated model artifacts are packaged separately in `RecallIQ-Reproducibility-Bundle.zip` (approximately 245 MB).
 
-It contains the 1,000-notice database, the frozen splits, the Model A/B/C indexes, the
-evaluated Model B (selected) and Model C checkpoints, the pinned pretrained MiniLM
-(revision `1110a243`), and the source data snapshot (Open Government Licence – Canada). It
-contains no human evaluation queries, relevance judgments or credentials. Its `RESTORE.md`,
-`MANIFEST.md` and `manifest.json` list every file, hash and fingerprint.
+**[Download RecallIQ Reproducibility Bundle (Google Drive)](https://drive.google.com/drive/folders/18mJyndcdcJtE0GvzOO4BquYhDWn3YXqx?usp=drive_link)**
+
+Open the Google Drive folder and download `RecallIQ-Reproducibility-Bundle.zip`.
+
+The bundle contains:
+- The 1,000-notice database and frozen dataset splits.
+- Model A, B, and C embedding indexes.
+- Evaluated Model B and Model C checkpoints.
+- Pinned pretrained MiniLM files (revision `1110a243`).
+- The original source-data snapshot (Open Government Licence – Canada).
+- Restoration instructions and integrity manifests.
+
+The bundle excludes private human evaluation queries, relevance judgments, and credentials.
+
+**SHA-256 checksum:**
+
+`3dca171fdf66cd7051dc7427d4cf2fa575a20cf88b070428293d5370e7314122`
+
+Verify the downloaded ZIP using:
+
+`Get-FileHash .\RecallIQ-Reproducibility-Bundle.zip -Algorithm SHA256`
+
+The included `RESTORE.md`, `MANIFEST.md`, and `manifest.json` document restoration procedures, file hashes, and fingerprints.
 
 Windows PowerShell (paths are examples):
 
